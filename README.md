@@ -18,6 +18,25 @@ and [Uniwind](https://uniwind.dev/).
   risk, or Insufficient Data when too few signals are available.
 - **Watchlist**: saved tokens with live prices, persisted on the device.
 - **Wallet**: connect a mobile wallet over Mobile Wallet Adapter to see the balance and recent activity.
+## Screenshots
+
+### Home
+![Home Screen](assets/screenshots/home.png)
+
+### Markets
+![Markets Screen](assets/screenshots/markets.png)
+
+### Scanner
+![Scanner Screen](assets/screenshots/scanner.png)
+
+### Watchlist
+![Watchlist Screen](assets/screenshots/watchlist.png)
+
+### Risk Intelligence
+![Risk Intelligence](assets/screenshots/intelligence.png)
+
+### Wallet
+![Wallet Screen](assets/screenshots/wallet.png)
 
 ### Networks
 
