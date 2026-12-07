@@ -12,6 +12,8 @@ expo-env.d.ts
 # Native
 *.orig.*
 *.jks
+*.keystore
+keystore.properties
 *.p8
 *.p12
 *.key
@@ -30,8 +32,12 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
 .env
+.env*
+.env*.local
+.env.development
+.env.production
+!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -41,3 +47,6 @@ app-example
 # generated native folders
 /ios
 /android
+
+# vercel
+.vercel

@@ -2,14 +2,19 @@
   "expo": {
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#051129",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "package": "com.anonymous.sol_guard_ai",
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": true
     },
     "experiments": {
       "reactCompiler": true,
@@ -19,8 +24,10 @@
     "ios": {
       "icon": "./assets/expo.icon"
     },
-    "name": "Sol Guard Ai",
+    "name": "SolGuard AI",
+    "version": "1.0.0",
     "orientation": "portrait",
+    "primaryColor": "#0EA5E9",
     "plugins": [
       [
         "expo-dev-client",
@@ -35,13 +42,14 @@
         {
           "android": {
             "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
+            "imageWidth": 200
           },
-          "backgroundColor": "#208AEF"
+          "backgroundColor": "#060A13"
         }
       ],
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      "./plugins/with-solguard-android-release"
     ],
     "scheme": "sol-guard-ai",
     "slug": "sol-guard-ai",

@@ -1,63 +1,77 @@
-# sol-guard-ai
+# SolGuard AI
 
-This is an [Expo](https://expo.dev) development-client app template for Solana Mobile wallets. It uses
-[@solana/kit](https://www.solanakit.com/) and [@wallet-ui/react-native-kit](https://wallet-ui.dev/) to connect to a
-mobile wallet, read account state, and run example wallet actions.
+SolGuard AI is an Android app for checking Solana tokens before you trade them. It combines live market data with
+on-chain security signals and turns them into a deterministic risk report.
 
-## Technologies
+Built with [Expo](https://expo.dev) (development client), [@solana/kit](https://www.solanakit.com/),
+[@wallet-ui/react-native-kit](https://wallet-ui.dev/) (Mobile Wallet Adapter), [HeroUI Native](https://heroui.com/docs/native)
+and [Uniwind](https://uniwind.dev/).
 
-- [@solana/kit](https://www.solanakit.com/)
-- [@wallet-ui/react-native-kit](https://wallet-ui.dev/)
-- [Expo](https://expo.dev)
-- [HeroUI Native](https://heroui.com/docs/native)
-- [Uniwind](https://uniwind.dev/) (Tailwind CSS for React Native)
+## Features
 
-## Included wallet flows
+- **Home**: SOL price with a 24h range, an interactive chart (1H / 24H / 7D / 30D), market cap and volume, popular
+  Solana tokens, the global crypto market and a wallet summary. Pull down to refresh.
+- **Markets**: searchable token list and per-token detail screens.
+- **Scanner**: look up any SPL / Token-2022 mint and see its market data and token metadata.
+- **Risk Intelligence**: 14 on-chain and market checks (mint / freeze authority, Token-2022 extensions, holder
+  concentration, liquidity, trading activity and more) scored by a fixed rule set into Low / Moderate / High / Critical
+  risk, or Insufficient Data when too few signals are available.
+- **Watchlist**: saved tokens with live prices, persisted on the device.
+- **Wallet**: connect a mobile wallet over Mobile Wallet Adapter to see the balance and recent activity.
 
-- Connect and disconnect a mobile wallet.
-- Read the connected account balance and recent activity for the selected cluster.
-- Show the connected wallet's primary `.skr` domain and a "Seeker verified" badge when it holds a Seeker Genesis Token.
-- Sign a message with the connected account.
-- Sign a memo transaction.
-- Sign a Solana Sign-In payload.
-- Sign and submit a memo transaction after checking the connected account can pay the transaction fee.
+### Networks
 
-## Get started
+Market data and risk analysis always read **Solana Mainnet** (shown as "Mainnet data"). The wallet uses the cluster
+selected in Settings (shown as "Wallet: <cluster>"). A custom Mainnet RPC URL set in Settings is also used for risk
+analysis.
 
-1. Install dependencies.
+## Architecture
 
-   ```bash
-   npm install
-   ```
+- `src/app`: Expo Router routes. Feature code lives in `src/features/<feature>`.
+- Market data comes from CoinGecko through a small proxy (`server/coingecko-proxy.mjs`, deployed on Vercel as
+  `api/proxy.mjs`). The CoinGecko API key stays on the server. The app only knows the proxy URL
+  (`EXPO_PUBLIC_COINGECKO_PROXY_URL`). See `.env.example`.
+- Mobile Wallet Adapter authorization tokens are stored in AsyncStorage, which is excluded from Android cloud backup and
+  device transfer.
 
-2. Build and run the Android development client.
+## Development
 
-   ```bash
-   npm run android
-   ```
+```bash
+npm install
+npm run android      # build and run the development client
+npm run proxy        # optional: local CoinGecko proxy on :8787 (needs COINGECKO_API_KEY in .env.local)
+```
 
-This template depends on native modules and `expo-dev-client`, so use a development build instead of Expo Go.
+## Tests
 
-You can start developing by editing the files inside the `src` directory. Expo Router routes live in `src/app`, and
-feature code lives in `src/features`.
+```bash
+npm test             # offline unit suites (tests/unit), deterministic, no network
+npm run test:live    # live suites (tests/live): real Solana RPC, CoinGecko and the deployed proxy
+```
 
-## Wallet and network notes
+Live suites depend on public rate limits and can fail transiently. The runner waits between them. The local-proxy suite
+is skipped unless `npm run proxy` is running.
 
-- Devnet and Testnet have default RPC URLs. Localhost and Mainnet are disabled until you add an RPC URL in
-  Settings > Cluster.
-- The `.skr` domain and Seeker Genesis Token lookups always read from mainnet through the public
-  `https://api.mainnet-beta.solana.com` RPC, whichever cluster is selected.
-- The app asks the selected mobile wallet to approve connection, message signing, sign-in, transaction signing, and
-  transaction submission requests.
-- The sign-and-send demo creates a Memo Program transaction with the text entered in the app. It checks the wallet
-  balance for the estimated fee before submitting.
+`npm run ci` runs type checking, lint, the format check, the unit suites and `expo prebuild`.
 
-## Learn more
+## Android release build
 
-To learn more about developing your project with Expo, look at the following resources:
+`/android` is generated and gitignored. Everything it needs is versioned in `app.json` and the config plugin
+`plugins/with-solguard-android-release.js`, so `npx expo prebuild -p android --clean` reproduces it exactly. The plugin
+adds:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Solana documentation](https://solana.com/docs): Learn how to build on Solana.
-- [Solana Kit documentation](https://www.solanakit.com/): Learn how to use the JavaScript SDK for Solana.
-- [Uniwind documentation](https://uniwind.dev/): Learn how to style your app with Tailwind CSS.
-- [Wallet UI documentation](https://wallet-ui.dev/): Learn how to build wallet-enabled Solana apps on web and mobile.
+- release signing read from environment variables or the untracked `android/keystore.properties` (see
+  `keystore.properties.example`), plus a guard that stops release packaging when the keystore or credentials are missing;
+- backup rules that keep the wallet session tokens out of cloud backup and device transfer;
+- the Gradle properties the release build uses (arm64-v8a only).
+
+Signing passwords never live in the repository. To build a signed release APK:
+
+```powershell
+$env:SOLGUARD_KEYSTORE_PASSWORD = '<store password>'
+$env:SOLGUARD_KEY_PASSWORD = '<key password>'
+cd android
+.\gradlew.bat assembleRelease
+```
+
+The APK is written to `android/app/build/outputs/apk/release/app-release.apk`.

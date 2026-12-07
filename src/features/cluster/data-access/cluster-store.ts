@@ -60,12 +60,21 @@ export const DEFAULT_CLUSTERS = [
   },
 ] as const satisfies readonly Omit<AppCluster, 'isEnabled'>[]
 
+function isValidClusterRpcUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url)
+    return (parsed.protocol === 'https:' || parsed.protocol === 'http:') && parsed.hostname.length > 0
+  } catch {
+    return false
+  }
+}
+
 function createAppCluster(cluster: Omit<AppCluster, 'isEnabled'>): AppCluster {
   const url = cluster.url.trim()
 
   return {
     ...cluster,
-    isEnabled: url.length > 0,
+    isEnabled: url.length > 0 && isValidClusterRpcUrl(url),
     url,
   }
 }
@@ -193,9 +202,14 @@ export function createClusterStore(context: ClusterStoreContext) {
   }
 
   function updateClusterUrl(clusterId: SolanaClusterId, url: string) {
+    const trimmedUrl = url.trim()
+    if (trimmedUrl.length > 0 && !isValidClusterRpcUrl(trimmedUrl)) {
+      throw new Error('Enter a valid http:// or https:// RPC URL.')
+    }
+
     const state = getState()
     const clusters = state.clusters.map((cluster) =>
-      cluster.id === clusterId ? createAppCluster({ ...cluster, url }) : cluster,
+      cluster.id === clusterId ? createAppCluster({ ...cluster, url: trimmedUrl }) : cluster,
     )
     const nextClusterId = findFallbackCluster(clusters, state.clusterId)?.id ?? DEFAULT_CLUSTER_ID
 

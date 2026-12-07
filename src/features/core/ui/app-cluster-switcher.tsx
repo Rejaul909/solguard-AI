@@ -1,12 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
 import type { SolanaClusterId } from '@wallet-ui/react-native-kit'
 import { Chip } from 'heroui-native/chip'
-import { Description } from 'heroui-native/description'
-import { Label } from 'heroui-native/label'
 import { cn } from 'heroui-native/utils'
-import { Pressable, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 
 import { useAppCluster } from '@/features/cluster/data-access/cluster-provider'
+import { useTheme } from '@/features/shell/data-access/use-theme'
 
 export function AppClusterSwitcher({
   onSelectCluster,
@@ -16,10 +15,11 @@ export function AppClusterSwitcher({
   selectedClusterId?: SolanaClusterId
 }) {
   const { cluster: activeCluster, clusters, setCluster } = useAppCluster()
+  const { colors } = useTheme()
   const selectedId = selectedClusterId ?? activeCluster.id
 
   return (
-    <View className="gap-3">
+    <View className="gap-2.5">
       {clusters.map((cluster) => {
         const isActive = activeCluster.id === cluster.id
         const isSelected = selectedId === cluster.id
@@ -29,9 +29,7 @@ export function AppClusterSwitcher({
             accessibilityRole="button"
             className={cn(
               'w-full flex-row items-center justify-between gap-3 rounded-2xl border px-4 py-3',
-              isSelected
-                ? 'border-blue-500 bg-blue-50 dark:bg-blue-950'
-                : 'border-neutral-200 bg-white dark:border-neutral-800 dark:bg-black',
+              isSelected ? 'border-accent bg-surface-secondary' : 'border-border bg-surface',
             )}
             key={cluster.id}
             onPress={() => {
@@ -42,19 +40,16 @@ export function AppClusterSwitcher({
               }
             }}
           >
-            <View className="flex-1 gap-1">
+            <View className="flex-1 gap-0.5">
               <View className="flex-row items-center gap-2">
-                <Label
-                  className={cn(
-                    'text-base font-semibold',
-                    isSelected ? 'text-blue-700 dark:text-blue-300' : 'text-neutral-900 dark:text-white',
-                  )}
-                >
+                <Text className={cn('text-base font-semibold', isSelected ? 'text-accent' : 'text-foreground')}>
                   {cluster.label}
-                </Label>
-                {isActive ? <Ionicons color="#22C55E" name="checkmark-circle" size={16} /> : null}
+                </Text>
+                {isActive ? <Ionicons color={colors.success} name="checkmark-circle" size={16} /> : null}
               </View>
-              <Description>{cluster.url || 'No RPC URL configured.'}</Description>
+              <Text className="font-mono text-xs text-muted" numberOfLines={1}>
+                {cluster.url || 'No RPC URL configured.'}
+              </Text>
             </View>
             <ClusterStatusChip isActive={isActive} isEnabled={cluster.isEnabled} />
           </Pressable>

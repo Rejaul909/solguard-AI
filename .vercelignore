@@ -1,0 +1,16 @@
+node_modules
+.git
+.expo
+android
+ios
+assets
+src
+.env
+.env.*
+!.env.example
+*.apk
+*.aab
+*.log
+*.png
+*.md
+.vscode

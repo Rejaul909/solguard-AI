@@ -12,13 +12,13 @@ export function ShellUiPageHeader({
   title: string
 }) {
   return (
-    <View className="gap-2">
-      <View className="flex-row items-center gap-3">
+    <View className="gap-1.5">
+      <View className="flex-row items-center gap-2.5">
         {icon}
-        <Text className="flex-1 text-3xl font-semibold text-neutral-900 dark:text-white">{title}</Text>
+        <Text className="flex-1 text-2xl font-bold tracking-tight text-foreground">{title}</Text>
       </View>
       {typeof description === 'string' ? (
-        <Text className="text-base leading-6 text-neutral-600 dark:text-neutral-300">{description}</Text>
+        <Text className="text-sm leading-relaxed text-muted">{description}</Text>
       ) : (
         description
       )}
@@ -29,18 +29,20 @@ export function ShellUiPageHeader({
 export function ShellUiHeaderTitle({
   foregroundColor,
   icon,
+  logo,
   tintColor,
   title,
 }: {
   foregroundColor: string
-  icon: ComponentProps<typeof Ionicons>['name']
+  icon?: ComponentProps<typeof Ionicons>['name']
+  logo?: ReactNode
   tintColor: string
   title: string
 }) {
   return (
     <View style={{ alignItems: 'center', flexDirection: 'row', gap: 8 }}>
-      <Ionicons color={tintColor} name={icon} size={22} />
-      <Text style={{ color: foregroundColor, fontSize: 20, fontWeight: '600' }}>{title}</Text>
+      {logo ?? (icon ? <Ionicons color={tintColor} name={icon} size={20} /> : null)}
+      <Text style={{ color: foregroundColor, fontSize: 18, fontWeight: '700', letterSpacing: -0.3 }}>{title}</Text>
     </View>
   )
 }

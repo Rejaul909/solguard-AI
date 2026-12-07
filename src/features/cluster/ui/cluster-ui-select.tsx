@@ -44,7 +44,7 @@ export function ClusterUiSelect({
       <Select.Portal>
         <Select.Overlay />
         <Select.Content align="start" placement="bottom" presentation="popover" width={contentWidth}>
-          <Select.ListLabel>Cluster</Select.ListLabel>
+          <Select.ListLabel>Wallet network</Select.ListLabel>
           {clusters.map((cluster) => (
             <Select.Item
               className={!cluster.isEnabled ? 'opacity-50' : undefined}

@@ -4,7 +4,7 @@
     "android": "expo run:android",
     "android:build": "expo prebuild -p android",
     "build": "tsc --noEmit && npm run android:build",
-    "ci": "tsc --noEmit && npm run lint:check && npm run format:check && npm run android:build",
+    "ci": "tsc --noEmit && npm run lint:check && npm run format:check && npm test && npm run android:build",
     "dev": "expo start --clear --dev-client --reset-cache",
     "doctor": "npx -y expo-doctor@latest",
     "format": "prettier --write .",
@@ -12,11 +12,14 @@
     "ios": "expo run:ios",
     "lint": "expo lint --fix",
     "lint:check": "expo lint",
+    "proxy": "node --env-file-if-exists=.env.local server/coingecko-proxy.mjs",
     "start": "expo start",
+    "test": "node tests/run.mjs",
+    "test:live": "node tests/run.mjs --live",
     "web": "expo start --web"
   },
-  "displayName": "Sol Guard Ai example",
-  "description": "A Solana mobile app template with Expo, React Native, Solana Kit, Mobile Wallet Adapter actions, and Uniwind.",
+  "displayName": "SolGuard AI",
+  "description": "SolGuard AI: Solana token risk intelligence, market data and Mobile Wallet Adapter wallet for Android.",
   "usecase": "Mobile",
   "keywords": [
     "expo",
@@ -29,7 +32,7 @@
     "wallet-ui"
   ],
   "main": "./index.js",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "dependencies": {
     "@expo/metro-runtime": "~58.0.15",
     "@expo/vector-icons": "^15.0.2",

@@ -3,3 +3,111 @@
 
 @import 'heroui-native/styles';
 @source '../node_modules/heroui-native/lib';
+
+@layer theme {
+  :root {
+    @variant light {
+      /* SolGuard AI — Clean High-Contrast Fintech Light */
+      --background: #f3f6fb;
+      --foreground: #0f172a;
+
+      --surface: #ffffff;
+      --surface-foreground: #0f172a;
+
+      --surface-secondary: #f8fafc;
+      --surface-secondary-foreground: #0f172a;
+
+      --surface-tertiary: #eff4fa;
+      --surface-tertiary-foreground: #0f172a;
+
+      --overlay: #ffffff;
+      --overlay-foreground: #0f172a;
+      --backdrop: rgba(15, 23, 42, 0.35);
+
+      --muted: #475569;
+
+      --default: #e2e8f0;
+      --default-foreground: #0f172a;
+
+      --accent: #0284c7;
+      --accent-foreground: #ffffff;
+
+      --field-background: #ffffff;
+      --field-foreground: #0f172a;
+      --field-placeholder: #64748b;
+      --field-border: #cbd5e1;
+      --field-border-width: 1px;
+
+      --success: #059669;
+      --success-foreground: #ffffff;
+
+      --warning: #d97706;
+      --warning-foreground: #ffffff;
+
+      --danger: #dc2626;
+      --danger-foreground: #ffffff;
+
+      --segment: #ffffff;
+      --segment-foreground: #0f172a;
+
+      --border: #dce4f0;
+      --separator: #cbd5e1;
+      --focus: #0284c7;
+      --link: #0284c7;
+
+      --radius: 0.625rem;
+    }
+
+    @variant dark {
+      /* SolGuard AI — Deep Navy Cybersecurity Dark */
+      --background: #060a13;
+      --foreground: #f8fafc;
+
+      --surface: #0d1424;
+      --surface-foreground: #f8fafc;
+
+      --surface-secondary: #131c31;
+      --surface-secondary-foreground: #f8fafc;
+
+      --surface-tertiary: #1b2640;
+      --surface-tertiary-foreground: #f8fafc;
+
+      --overlay: #10182b;
+      --overlay-foreground: #f8fafc;
+      --backdrop: rgba(2, 6, 15, 0.65);
+
+      --muted: #94a3b8;
+
+      --default: #1e293b;
+      --default-foreground: #f8fafc;
+
+      --accent: #0ea5e9;
+      --accent-foreground: #04131f;
+
+      --field-background: #090f1d;
+      --field-foreground: #f8fafc;
+      --field-placeholder: #64748b;
+      --field-border: #24324b;
+      --field-border-width: 1px;
+
+      --success: #10b981;
+      --success-foreground: #032217;
+
+      --warning: #f59e0b;
+      --warning-foreground: #271702;
+
+      --danger: #ef4444;
+      --danger-foreground: #ffffff;
+
+      --segment: #17223a;
+      --segment-foreground: #f8fafc;
+
+      --border: #1e293b;
+      --separator: #283650;
+      --focus: #0ea5e9;
+      --link: #38bdf8;
+
+      --radius: 0.625rem;
+    }
+  }
+}

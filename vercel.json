@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "",
+  "framework": null,
+  "installCommand": "true",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "destination": "/api/proxy?__proxy_path=/health",
+      "source": "/health"
+    },
+    {
+      "destination": "/api/proxy?__proxy_path=/api/coingecko/:path*",
+      "source": "/api/coingecko/:path*"
+    }
+  ]
+}
